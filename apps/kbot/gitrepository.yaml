@@ -1,0 +1,14 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: kbot
+  namespace: kbot
+spec:
+  ignore: |-
+    /*
+    !/helm/
+  interval: 1m0s
+  ref:
+    branch: develop
+  url: https://github.com/exxmanster/kbot
