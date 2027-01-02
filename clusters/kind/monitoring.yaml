@@ -1,0 +1,43 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: kbot-monitoring
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  ref:
+    branch: main
+  url: https://github.com/exxmanster/kbot-monitoring
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: monitoring
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  path: ./monitoring
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: kbot-monitoring
+  timeout: 2m0s
+  wait: true
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: monitoring-collector
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: monitoring
+  interval: 10m0s
+  path: ./collector
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: kbot-monitoring
+  timeout: 2m0s
+  wait: true

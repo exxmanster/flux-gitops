@@ -20,3 +20,13 @@ spec:
   upgrade:
     remediation:
       retries: 3
+  # Telemetry: traces and metrics to the collector of kbot-monitoring, JSON
+  # logs with trace_id for Fluent Bit and Loki.
+  values:
+    extraEnv:
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://kbot-collector.monitoring:4317
+      - name: OTEL_RESOURCE_ATTRIBUTES
+        value: deployment.environment.name=kind
+      - name: LOG_FORMAT
+        value: json

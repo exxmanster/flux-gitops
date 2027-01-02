@@ -13,6 +13,7 @@ clusters/
     flux-sops.yaml the private flux-sops repository (SSH, read-only deploy key) and its
                    Kustomization with SOPS decryption: the kbot token Secret
     kbot.yaml      Kustomization: apply ./apps/kbot after flux-sops and wait until it is healthy
+    monitoring.yaml the kbot-monitoring repository: the monitoring stack, then its collector
 apps/
   kbot/
     namespace.yaml
