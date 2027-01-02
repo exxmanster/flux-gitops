@@ -5,6 +5,9 @@ metadata:
   name: kbot
   namespace: flux-system
 spec:
+  # The bot token comes from flux-sops (decrypted by SOPS), so apply that first.
+  dependsOn:
+    - name: flux-sops
   interval: 5m0s
   path: ./apps/kbot
   prune: true

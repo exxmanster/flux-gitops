@@ -10,7 +10,9 @@ The repository, the Flux deploy key and the Flux installation are created by Ter
 clusters/
   kind/
     flux-system/   Flux itself (written by flux_bootstrap_git)
-    kbot.yaml      Kustomization: apply ./apps/kbot and wait until it is healthy
+    flux-sops.yaml the private flux-sops repository (SSH, read-only deploy key) and its
+                   Kustomization with SOPS decryption: the kbot token Secret
+    kbot.yaml      Kustomization: apply ./apps/kbot after flux-sops and wait until it is healthy
 apps/
   kbot/
     namespace.yaml
@@ -31,4 +33,4 @@ flowchart LR
 
 `reconcileStrategy: Revision` makes Flux build a new chart artifact for every new commit, so a changed image tag in `values.yaml` is enough for an upgrade; the chart version does not have to change.
 
-The bot token is not in this repository. The chart reads it from the `kbot` Secret in the `kbot` namespace.
+The bot token is not in this repository. The chart reads it from the `kbot` Secret in the `kbot` namespace, which comes from the private repository `flux-sops`: GitHub Actions encrypts it there with SOPS, and Flux decrypts it in the cluster with the age key from the `flux-system/sops-age` Secret.
